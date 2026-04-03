@@ -1,0 +1,102 @@
+{
+  "expo": {
+    "name": "Tether",
+    "slug": "tether-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "tether",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F0E0D"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.tether.app",
+      "associatedDomains": ["applinks:tether.app"],
+      "infoPlist": {
+        "NSUserNotificationsUsageDescription": "Tether uses notifications to keep you in sync with your connection."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F0E0D"
+      },
+      "package": "com.tether.app",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "tether.app",
+              "pathPrefix": "/invite"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      [
+        "expo-background-fetch",
+        {
+          "backgroundFetchInterval": 900
+        }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "TetherSmall",
+              "label": "Tether (Small)",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "description": "Your connection at a glance",
+              "previewImage": "./assets/widget-preview-small.png",
+              "updatePeriodMillis": 900000
+            },
+            {
+              "name": "TetherMedium",
+              "label": "Tether",
+              "minWidth": "180dp",
+              "minHeight": "180dp",
+              "targetCellWidth": 3,
+              "targetCellHeight": 3,
+              "description": "Connection + checklist",
+              "previewImage": "./assets/widget-preview-medium.png",
+              "updatePeriodMillis": 900000
+            },
+            {
+              "name": "TetherLarge",
+              "label": "Tether (Large)",
+              "minWidth": "250dp",
+              "minHeight": "250dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 4,
+              "description": "Full checklist view",
+              "previewImage": "./assets/widget-preview-large.png",
+              "updatePeriodMillis": 900000
+            }
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
